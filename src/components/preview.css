@@ -1,0 +1,195 @@
+.preview {
+  container-type: inline-size;
+  aspect-ratio: 1.72;
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 18px;
+  background:
+    radial-gradient(#17171320 0.75px, transparent 1px) 0 0 / 6px 6px,
+    #c7bbfd;
+}
+.preview > * {
+  transition: transform 0.39s ease;
+}
+article a:hover .preview > * {
+  transform: translateY(-1.2cqw) scale(1.025);
+}
+.preview svg {
+  width: 1.3em;
+  height: 1.3em;
+}
+.window,
+.phone {
+  font-size: 2.6cqw;
+  width: 78%;
+  padding: 3cqw;
+  border-radius: 2cqw;
+  box-shadow: 0 3cqw 6cqw #12112342;
+  background: #1b1c24;
+  color: white;
+  rotate: -4deg;
+}
+.bar,
+.fix,
+.saving,
+.expense,
+.ticket,
+.step {
+  display: flex;
+  align-items: center;
+  gap: 1.3cqw;
+  font-weight: 700;
+}
+.preview span,
+.expense b,
+.step svg:last-child {
+  margin-left: auto;
+}
+.editor svg,
+.editor b {
+  color: #baa8ff;
+}
+.bar span {
+  color: #90dabf;
+  font-size: 2cqw;
+}
+.code {
+  margin-block: 2.8cqw;
+  padding: 2.3cqw;
+  background: #101017;
+  border-radius: 1cqw;
+}
+.code small,
+.phone small {
+  color: #c1becc;
+}
+.code pre {
+  font:
+    500 2.2cqw/1.65 'IBM Plex Mono',
+    monospace;
+  margin: 1.2cqw 0 0;
+}
+.code s {
+  color: #fe919d;
+  background: #432328;
+}
+.code em {
+  font-style: normal;
+  background: #143e33;
+  color: #8bf5b7;
+}
+.fix {
+  font-size: 2.2cqw;
+}
+.fix span {
+  background: #c5b6ff;
+  color: #222;
+  padding: 1cqw 2cqw;
+  border-radius: 1cqw;
+}
+.NemoFinanceTracker {
+  background-color: #ffac75;
+}
+.phone {
+  position: absolute;
+  width: 40%;
+  top: 6%;
+  padding: 5cqw 3cqw 9cqw;
+  background: #121715;
+  border: 1.1cqw solid #050605;
+  box-shadow:
+    0 0 0 0.4cqw #686660,
+    3cqw 3cqw 6cqw #622e2340;
+  border-radius: 5cqw;
+  rotate: 9deg;
+}
+.phone .bar {
+  justify-content: space-between;
+  color: #9df5b4;
+  margin-bottom: 3cqw;
+  font-size: 3.4cqw;
+}
+.phone strong {
+  display: block;
+  font-size: 5cqw;
+  letter-spacing: -0.04em;
+}
+.phone > svg {
+  width: 100%;
+  height: auto;
+  margin-block: 1cqw;
+}
+.saving,
+.expense {
+  font-size: 2.1cqw;
+}
+.progress {
+  height: 1.3cqw;
+  background: linear-gradient(90deg, #9df5b4 75%, #454743 75%);
+  border-radius: 2cqw;
+  margin: 1.1cqw 0 3cqw;
+}
+.expense {
+  padding: 2cqw 1cqw;
+  background: #2d302f;
+  border-radius: 1cqw;
+}
+.ReportPothole {
+  background-color: #c4dfb9;
+}
+.preview .roads {
+  position: absolute;
+  width: 108%;
+  height: 108%;
+  z-index: -1;
+}
+.preview .pin {
+  width: 15cqw;
+  height: 15cqw;
+  stroke-width: 1.5;
+  margin-bottom: 12cqw;
+}
+.ticket {
+  position: absolute;
+  top: 58%;
+  padding: 2cqw 3cqw;
+  background: white;
+  font-size: 2.9cqw;
+  border-radius: 2cqw;
+  box-shadow: 0 1cqw 4cqw #47453438;
+}
+.ticket span {
+  font-weight: 500;
+  color: #585852;
+}
+.ticket svg,
+.step svg:last-child {
+  color: #118153;
+}
+.Multi-Agent-Research-Assistant {
+  background-color: #9fcaf5;
+}
+.research {
+  background: #f9fbff;
+  color: #171a28;
+  width: 66%;
+  rotate: 4deg;
+  padding: 4cqw;
+}
+.research .bar {
+  font-size: 3cqw;
+  margin-bottom: 2cqw;
+}
+.step {
+  font-size: 2.4cqw;
+  padding: 1.7cqw;
+  border-radius: 1cqw;
+  background: #e6eefc;
+  margin-top: 1cqw;
+}
+.research svg {
+  color: #3858d5;
+}

@@ -1,150 +1,106 @@
-import React, { useRef, useState } from "react";
-import { motion } from "framer-motion";
-import emailjs from "@emailjs/browser";
+import { useState } from 'react'
+import emailjs from '@emailjs/browser'
+import { ArrowUp, ArrowUpRight, Check, Copy } from 'lucide-react'
+import Socials from './Socials'
+import { email } from '../profile'
 
-import { styles } from "../styles";
-import { EarthCanvas } from "./canvas";
-import { SectionWrapper } from "../hoc";
-import { slideIn } from "../utils/motion";
+const service = import.meta.env.VITE_APP_EMAILJS_SERVICE_ID
+const template = import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID
+const publicKey = import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY
 
-const Contact = () => {
-  const formRef = useRef();
-  const [submitError, setSubmitError] = useState("");
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+function ContactForm() {
+  const [status, setStatus] = useState('')
+  const [sending, setSending] = useState(false)
 
-  const [loading, setLoading] = useState(false);
-
-  const handleChange = (e) => {
-    const { target } = e;
-    const { name, value } = target;
-
-    setForm({
-      ...form,
-      [name]: value,
-    });
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setSubmitError("");
-
-    emailjs
-      .send(
-        import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
+  async function send(event) {
+    event.preventDefault()
+    const form = event.currentTarget
+    const data = new FormData(form)
+    setStatus('')
+    setSending(true)
+    try {
+      await emailjs.send(
+        service,
+        template,
         {
-          from_name: form.name,
-          to_name: "Ruthik M U",
-          from_email: form.email,
-          to_email: "rruthik355@gmail.com",
-          message: form.message,
+          from_name: data.get('name'),
+          from_email: data.get('email'),
+          to_name: 'Ruthik M U',
+          to_email: email,
+          message: data.get('message'),
         },
-        import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY
+        { publicKey },
       )
-      .then(
-        () => {
-          setLoading(false);
-          alert("Thank you. I will get back to you as soon as possible.");
-
-          setForm({
-            name: "",
-            email: "",
-            message: "",
-          });
-        },
-        (error) => {
-          setLoading(false);
-          console.error(error);
-          setSubmitError(
-            error?.text ||
-              error?.message ||
-              "Email service rejected the request. Check your EmailJS service, template, public key, and allowed domains."
-          );
-
-          alert("Ahh, something went wrong. Please try again.");
-        }
-      );
-  };
+      form.reset()
+      setStatus('Thanks for reaching out. Your message was sent.')
+    } catch {
+      setStatus('Couldn’t send your message. Please email me directly.')
+    } finally {
+      setSending(false)
+    }
+  }
 
   return (
-    <div
-      className={`xl:mt-12 flex xl:flex-row flex-col-reverse gap-10 overflow-hidden`}
-    >
-      <motion.div
-        variants={slideIn("left", "tween", 0.2, 1)}
-        className='flex-[0.75] bg-black-100 p-8 rounded-2xl'
-      >
-        <p className={styles.sectionSubText}>Get in touch</p>
-        <h3 className={styles.sectionHeadText}>Contact.</h3>
+    <form onSubmit={send}>
+      <label>
+        Name
+        <input required name="name" autoComplete="name" />
+      </label>
+      <label>
+        Email
+        <input required name="email" type="email" autoComplete="email" />
+      </label>
+      <label>
+        Message
+        <textarea required name="message" rows="3" />
+      </label>
+      <button className="pill primary" disabled={sending}>
+        {sending ? 'Sending…' : 'Send message'} <ArrowUpRight />
+      </button>
+      <p role="status">{status}</p>
+    </form>
+  )
+}
 
-        <form
-          ref={formRef}
-          onSubmit={handleSubmit}
-          className='mt-12 flex flex-col gap-8'
-        >
-          <label className='flex flex-col'>
-            <span className='text-white font-medium mb-4'>Your Name</span>
-            <input
-              type='text'
-              name='name'
-              required
-              value={form.name}
-              onChange={handleChange}
-              placeholder="What's your good name?"
-              className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
-            />
-          </label>
-          <label className='flex flex-col'>
-            <span className='text-white font-medium mb-4'>Your email</span>
-            <input
-              type='email'
-              name='email'
-              required
-              value={form.email}
-              onChange={handleChange}
-              placeholder="What's your web address?"
-              className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
-            />
-          </label>
-          <label className='flex flex-col'>
-            <span className='text-white font-medium mb-4'>Your Message</span>
-            <textarea
-              rows={7}
-              name='message'
-              required
-              value={form.message}
-              onChange={handleChange}
-              placeholder='What you want to say?'
-              className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
-            />
-          </label>
-
-          {submitError && (
-            <p className='text-sm text-red-400'>{submitError}</p>
-          )}
-
-          <button
-            type='submit'
-            className='bg-tertiary py-3 px-8 rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-primary'
-          >
-            {loading ? "Sending..." : "Send"}
-          </button>
-        </form>
-      </motion.div>
-
-      <motion.div
-        variants={slideIn("right", "tween", 0.2, 1)}
-        className='xl:flex-1 xl:h-auto md:h-[550px] h-[350px]'
-      >
-        <EarthCanvas />
-      </motion.div>
-    </div>
-  );
-};
-
-export default SectionWrapper(Contact, "contact");
+export default function Contact() {
+  const [copy, setCopy] = useState('')
+  async function copyAddress() {
+    try {
+      await navigator.clipboard.writeText(email)
+      setCopy('Email copied')
+    } catch {
+      setCopy('Select the email address to copy it manually.')
+    }
+  }
+  return (
+    <section id="contact">
+      <div className="wrap">
+        <div className="grid">
+          <div>
+            <h2>
+              Let’s talk<span>.</span>
+            </h2>
+            <p>Have a role or project in mind? Get in touch.</p>
+            <div className="email">
+              <a href={'mailto:' + email}>
+                {email} <ArrowUpRight />
+              </a>
+              <button aria-label="Copy email address" onClick={copyAddress}>
+                {copy === 'Email copied' ? <Check /> : <Copy />}
+              </button>
+            </div>
+            <p role="status">{copy}</p>
+          </div>
+          {service && template && publicKey && <ContactForm />}
+        </div>
+        <footer>
+          <span>© {new Date().getFullYear()} Ruthik M U</span>
+          <Socials />
+          <a href="#home">
+            Back to top <ArrowUp size={17} />
+          </a>
+        </footer>
+      </div>
+    </section>
+  )
+}

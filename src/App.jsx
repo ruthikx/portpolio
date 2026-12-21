@@ -1,27 +1,22 @@
-import { BrowserRouter } from "react-router-dom";
+import Nav from './components/Nav'
+import Hero from './components/Hero'
+import Projects from './components/Projects'
+import Background from './components/Background'
+import Contact from './components/Contact'
 
-import { About, Contact, Experience, Feedbacks, Hero, Navbar, Tech, Works, StarsCanvas } from "./components";
-
-const App = () => {
+export default function App() {
   return (
-    <BrowserRouter>
-      <div className='relative z-0 bg-primary'>
-        <div className='bg-hero-pattern bg-cover bg-no-repeat bg-center'>
-          <Navbar />
-          <Hero />
-        </div>
-        <About />
-        <Experience />
-        <Tech />
-        <Works />
-        <Feedbacks />
-        <div className='relative z-0'>
-          <Contact />
-          <StarsCanvas />
-        </div>
-      </div>
-    </BrowserRouter>
-  );
+    <>
+      <a className="skip" href="#projects">
+        Skip to projects
+      </a>
+      <Nav />
+      <main>
+        <Hero />
+        <Projects />
+        <Background />
+        <Contact />
+      </main>
+    </>
+  )
 }
-
-export default App;

@@ -1,16 +1,32 @@
-# React + Vite
+# Ruthik M U · Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+My [personal site](https://ruthikx.netlify.app) covers my full stack work in Bengaluru, selected projects, skills, and education. Built with React and Vite, with locally bundled fonts and an original retro-computer illustration.
 
-Currently, two official plugins are available:
+## Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Use Node.js 22.12+ and npm.
 
-## React Compiler
+```sh
+npm ci
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Run `npm run lint` and `npm run build` before publishing. Use `npm run preview` to inspect the production build. The publish directory is `dist`.
 
-## Expanding the ESLint configuration
+## Updating content
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Edit featured projects and the archive in `src/projects.js`. The decorative UI sketches in `src/components/Preview.jsx` use illustrative data and are keyed by repository name.
+- Update the introduction, experience, and social links in `src/components/Hero.jsx`, `Background.jsx`, and `Socials.jsx`.
+- Keep the public email in `src/profile.js` and the downloadable résumé in `public/resume.pdf`.
+
+## Contact
+
+The email link and copy button work without a service. To enable the contact form, set the following public EmailJS values in a local `.env.local` file or in the hosting provider's build environment and rebuild.
+
+```dotenv
+VITE_APP_EMAILJS_SERVICE_ID=
+VITE_APP_EMAILJS_TEMPLATE_ID=
+VITE_APP_EMAILJS_PUBLIC_KEY=
+```
+
+The template receives `from_name`, `from_email`, `to_name`, `to_email`, and `message`. Only use public client values with Vite.

@@ -1,39 +1,84 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { styles } from '../styles';
-import { EarthCanvas } from './canvas';
+import { createElement } from 'react'
+import { ArrowDownRight, Download, MapPin } from 'lucide-react'
+import {
+  SiExpo,
+  SiReact,
+  SiNextdotjs,
+  SiTypescript,
+  SiNodedotjs,
+  SiPython,
+  SiMongodb,
+  SiPostgresql,
+} from 'react-icons/si'
+import Socials from './Socials'
 
-const Hero = () => {
+const tools = [
+  ['React', SiReact],
+  ['Next.js', SiNextdotjs],
+  ['TypeScript', SiTypescript],
+  ['Node.js', SiNodedotjs],
+  ['Python', SiPython],
+  ['MongoDB', SiMongodb],
+  ['PostgreSQL', SiPostgresql],
+  ['Expo', SiExpo],
+]
+
+export default function Hero() {
   return (
-    <section className="relative w-full h-screen mx-auto">
-      <div className="absolute inset-0 top-[70px] z-0 pointer-events-none hidden sm:block">
-        <EarthCanvas variant="hero" />
-      </div>
-      <div className={`${styles.paddingX} absolute inset-0 top-[120px] max-w-7xl mx-auto flex flex-row items-start gap-5 z-10`}>
-        <div className="flex flex-col justify-center items-center mt-5">
-          <div className="w-5 h-5 rounded-full bg-[#0077b6]"/>
-          <div className="w-1 sm:h-80 h-40 violet-gradient"/>
-        </div>
+    <section id="home" aria-labelledby="name">
+      <div className="wrap hero">
         <div>
-          <h1 className={`${styles.heroHeadText} text-white`}>Hi, I'm <span className="text-[#0077b6]">Ruthik</span></h1>
-          <p className={`${styles.heroSubText} mt-2 text-white-100`}>I develop full stack web applications, <br className="sm:block hidden"/>and mobile applications</p> 
-          <a href="/resume.pdf" download="Ruthik-M-U-Resume.pdf" className='mt-6 inline-block'>
-            <button className="absolute top-60 left-30 px-4 py-2 bg-[#0077b6] text-white rounded-md z-20">Download CV</button>
-          </a>
-          <a href="#contact">
-            <button className="absolute top-80 left-30 px-4 py-2 bg-[#0077b6] text-white rounded-md z-20">Contact Me</button>
-          </a>     
-        </div>
-      </div>
-      <div className="absolute xs:bottom-10 bottom-32 w-full flex justify-center items-center z-10">
-        <a href="#about">
-          <div className="w-[35px] h-[64px] rounded-3xl border-4 border-secondary flex justify-center items-start p-2">
-            <motion.div animate={{ y: [0, 24, 0] }} transition={{ duration: 1.5, repeat: Infinity, repeatType: "loop" }} className="w-3 h-3 rounded-full bg-secondary mb-1"/>
+          <p className="availability mono">Open to opportunities</p>
+          <h1 id="name">
+            Ruthik M U<span>.</span>
+          </h1>
+          <p className="role">
+            Full Stack{' '}
+            <span>
+              Developer
+              <svg viewBox="0 0 240 18" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M1 13 Q85 -6 235 6 L239 9 Q103 5 5 17Z M42 15 Q130 3 222 12 Q120 9 42 17Z" />
+              </svg>
+            </span>
+          </p>
+          <p className="intro">
+            I build mobile apps, web platforms, and AI tools. At <strong>Blaccsckull</strong>, I
+            work on a React Native app used by 50K+ people.
+          </p>
+          <div className="actions">
+            <a className="pill primary" href="#projects">
+              View projects <ArrowDownRight />
+            </a>
+            <a className="pill outline" href="/resume.pdf" download="Ruthik-M-U-Resume.pdf">
+              Resume <Download />
+            </a>
           </div>
-        </a>
+          <div className="meta">
+            <Socials />
+            <span>
+              <MapPin size={17} /> Bengaluru, India
+            </span>
+          </div>
+        </div>
+        <img
+          className="art"
+          src="/orbit.webp"
+          width="1254"
+          height="1254"
+          fetchPriority="high"
+          alt="A floating vintage computer with an orange pixel smile, orbiting a vermilion sun"
+        />
+      </div>
+      <div className="tech">
+        <ul className="wrap" aria-label="Core technologies">
+          {tools.map(([label, Icon]) => (
+            <li key={label}>
+              {createElement(Icon, { 'aria-hidden': true })}
+              {label}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )
 }
-
-export default Hero
