@@ -252,6 +252,42 @@ h2 span {
   left: 0;
   bottom: -0.17em;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .hero > div {
+    animation: hero-rise 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .role svg {
+    animation: draw-underline 480ms 300ms ease-out backwards;
+  }
+  .art {
+    animation: computer-float 3.6s ease-in-out;
+    transition: transform 450ms ease-out;
+  }
+  @media (hover: hover) {
+    .art:hover {
+      transform: rotate(0deg);
+    }
+  }
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0.5;
+    transform: translateY(12px);
+  }
+}
+@keyframes draw-underline {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes computer-float {
+  50% {
+    translate: 0 -10px;
+  }
+}
 .intro {
   max-width: 475px;
   width: 91%;
