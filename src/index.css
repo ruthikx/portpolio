@@ -93,7 +93,6 @@ nav,
 .meta,
 .socials,
 .meta span,
-.availability,
 .tech ul,
 .tech li,
 .links,
@@ -228,27 +227,13 @@ nav a:is([aria-current], :hover)::after {
 .keycap {
   opacity: 0;
 }
-.availability {
-  gap: 12px;
-  font-size: 12px;
-  letter-spacing: 0.09em;
-}
-.availability::before {
-  content: '';
-  width: 9px;
-  height: 9px;
-  margin-left: 4px;
-  border-radius: 50%;
-  background: #299950;
-  box-shadow: 0 0 0 4px #dbeedc;
-}
 h1 {
   white-space: pre;
   font-size: clamp(68px, 8.45vw, 121px);
   line-height: 1;
   font-weight: 850;
   letter-spacing: -0.067em;
-  margin: 25px 0 10px -0.05em;
+  margin: 0 0 10px -0.05em;
   word-spacing: 0.012em;
 }
 h1 .period,
@@ -718,7 +703,7 @@ footer {
   }
   h1 {
     font-size: min(16vw, 94px);
-    margin: 20px 0 7px -0.045em;
+    margin: 0 0 7px -0.045em;
   }
   .role {
     font-size: min(7.6vw, 40px);

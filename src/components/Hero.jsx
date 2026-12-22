@@ -125,7 +125,6 @@ export default function Hero() {
     <section id="home" aria-labelledby="name">
       <div className="wrap hero">
         <div>
-          <p className="availability mono">Open to opportunities</p>
           <h1 id="name" aria-label={name}>
             <span className={typing ? 'typing' : undefined}>{name.slice(0, count)}</span>
             <span className="untyped">{name.slice(count)}</span>
